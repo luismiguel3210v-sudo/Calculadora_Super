@@ -1,0 +1,91 @@
+/* Reseteo básico para tener un punto de partida consistente. */
+* { box-sizing: border-box; } /* El padding/borde no “engorda” el ancho total. */
+
+:root{ /* Variables para colores reutilizables. */
+  --bg: #facd06;       /* Color de fondo general. */
+  --card: #ffffff ;  /* Fondo de la tarjeta. */
+  --text: #000000;     /* Texto principal. */
+  --muted: #000000;    /* Texto secundario. */
+  --primary: #ffda08;  /* Color principal (botones/acentos). */
+}
+
+html, body { height: 100%; } /* Permite centrar verticalmente si se desea. */
+
+body{
+  margin: 0; /* Quitamos margen por defecto del body. */
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif, "Segoe UI", Roboto, Arial, sans-serif; /* Fuente legible. */
+  background-color: #ffda08;/* Fondo clarito. */ /* Color de texto base. */
+  display: grid; /* Usamos grid para centrar. */
+  place-items: center; /* Centrado horizontal/vertical. */
+  padding: 24px; /* Espacio respirable. */
+}
+
+.card{
+  background: url("1200_800.jpg");
+  background-size: cover;
+  width: min(500, 1000vw);
+  max-width: 100%;
+  padding: 70px;
+  border-radius: 12px;
+  box-shadow: 500;
+}
+
+
+h1{
+  margin: 0 0 1x; /* Quitamos margen superior y dejamos inferior. */
+  text-align: center; /* Centrar título. */
+  background-color: rgb(238, 181, 24);
+  border-radius: 8px;
+  padding: 10px;
+  border: 2px solid #b35305
+}
+
+label{
+  display: block; /* Cada etiqueta en su propia línea. */
+  margin: 10px 0 6px; /* Espaciado alrededor. */
+  color: var(--muted); /* Color más suave. */
+}
+
+input{
+  width: 100%; /* Ocupa todo el ancho disponible. */
+  padding: 10px 12px; /* Relleno interno cómodo. */
+  border: 1px solid #dfd8b5; /* Borde sutil. */
+  border-radius: 8px; /* Esquinas redondeadas. */
+  font-size: 1rem; /* Tamaño de letra cómodo. */
+}
+
+.buttons{
+  display: grid; /* Rejilla para alinear botones. */
+  grid-template-columns: repeat(3, 1fr); /* Tres columnas iguales. */
+  gap: 10px; /* Separación entre botones. */
+  margin: 16px 0; /* Separación vertical respecto a inputs y resultados. */
+}
+
+button{
+  padding: 12px; /* Área clicable cómoda. */
+  border: none; /* Sin borde por defecto. */
+  border-radius: 8px; /* Botón redondeado. */
+  background: var(--primary); /* Fondo azul. */
+  color: #000000; /* Texto blanco. */
+  font-weight: 700; /* Texto más fuerte. */
+  cursor: pointer; /* Mano al pasar. */
+  transition: transform .05s ease, filter .15s ease; /* Animaciones sutiles. */
+  border: 2px solid #b35305;
+}
+button:hover{ filter: brightness(1.05); } /* Aclara un poquito al pasar. */
+button:active{ transform: translateY(1px); } /* Simula “hundirse” al pulsar. */
+
+.result{
+  font-size: 1.1rem; /* Un poco más grande para destacar. */
+  text-align: center; /* Centrar el texto del resultado. */
+  margin: 8px 0 2px; /* Espaciado. */
+  background-color: #ffda08;
+  border: 2px solid #b35305;
+  border-radius: 8px;
+}
+
+.msg{
+  color: #c2410c; /* Naranja tostado para avisos. */
+  text-align: center; /* Centrar mensajes. */
+  min-height: 20px; /* Reserva espacio aunque no haya texto. */
+}
